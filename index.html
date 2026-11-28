@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tạo tên, mật khẩu và tên Hotmail</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230f766e'/%3E%3Cpath d='M7 12.5l3.2 3.2L17 9' stroke='white' stroke-width='2.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#0e151c; --card:#16222c; --card2:#1c2a36; --line:#2a3b48;
+  --text:#e8f0f2; --muted:#93a7b2; --accent:#2dd4bf; --accent-d:#0f766e;
+  --warn:#fbbf24; --danger:#f87171; --field:#0b1218;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--text);
+  font-family:ui-rounded,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  -webkit-text-size-adjust:100%; min-height:100vh;
+}
+.wrap{max-width:520px;margin:0 auto;padding:18px 14px 40px}
+header{padding:8px 4px 16px}
+header h1{font-size:21px;margin:0 0 6px;font-weight:700}
+header p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:14px;overflow:hidden}
+.card h2{font-size:14px;margin:0;padding:13px 15px;border-bottom:1px solid var(--line);color:var(--accent);font-weight:700;letter-spacing:.2px}
+.row{padding:12px 15px;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.label{font-size:12px;color:var(--muted);margin-bottom:7px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.label b{color:var(--text);font-weight:600}
+.field{display:flex;gap:8px;align-items:stretch}
+.field input,
+.field-stack input{
+  width:100%;min-width:0;background:var(--field);border:1px solid var(--line);border-radius:10px;
+  color:var(--text);font-size:15px;padding:11px 12px;font-family:ui-monospace,"SF Mono",Menlo,monospace;
+}
+.field input{flex:1}
+.field-stack{display:flex;flex-direction:column;gap:8px}
+.field-stack input{letter-spacing:.4px}
+.actions{display:flex;gap:8px}
+.actions button{flex:1;justify-content:center}
+.field input:focus,
+.field-stack input:focus{outline:1px solid var(--accent-d)}
+button{
+  border:0;border-radius:10px;padding:0 13px;min-height:44px;font-size:13px;font-weight:600;
+  color:#06281f;background:var(--accent);cursor:pointer;display:inline-flex;align-items:center;gap:6px;
+}
+button.ghost{background:var(--card2);color:var(--text);border:1px solid var(--line)}
+button:active{transform:translateY(1px)}
+button svg{width:15px;height:15px;flex:0 0 auto}
+.btnbar{display:flex;gap:8px;padding:12px 15px}
+.btnbar button{flex:1;justify-content:center}
+.meter{display:flex;gap:5px;margin-top:9px}
+.meter i{height:5px;flex:1;border-radius:3px;background:var(--line)}
+.meter i.on{background:var(--accent)}
+.hint{font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.5}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:var(--card2);color:var(--muted)}
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);
+  background:var(--accent-d);color:#fff;padding:10px 18px;border-radius:10px;font-size:13px;
+  opacity:0;pointer-events:none;transition:all .25s;z-index:50;white-space:nowrap;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.fullname{font-size:16px;font-weight:600;color:var(--accent)}
+footer{color:var(--muted);font-size:11.5px;text-align:center;padding:14px 8px 0;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Tạo thông tin</h1>
+    <p>Sinh họ, tên nữ, mật khẩu và tên Hotmail.</p>
+  </header>
+
+  <section class="card">
+    <h2>THÔNG TIN</h2>
+    <div class="row">
+      <div class="label"><span>Họ</span><span class="tag" id="hoTag">họ</span></div>
+      <div class="field">
+        <input id="ho" readonly placeholder="Bấm Tạo họ">
+        <button type="button" data-gen="ho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>Tạo</button>
+        <button type="button" class="ghost" data-copy="ho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Sao chép</button>
+      </div>
+    </div>
+    <div class="row">
+      <div class="label"><span>Tên (đệm + tên)</span><span class="tag">đệm tên</span></div>
+      <div class="field">
+        <input id="ten" readonly placeholder="Bấm Tạo tên">
+        <button type="button" data-gen="ten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>Tạo</button>
+        <button type="button" class="ghost" data-copy="ten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Sao chép</button>
+      </div>
+    </div>
+    <div class="row">
+      <div class="label"><span>Họ và tên đầy đủ</span></div>
+      <div class="field">
+        <input id="full" class="fullname" readonly>
+        <button type="button" class="ghost" data-copy="full"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Sao chép</button>
+      </div>
+    </div>
+    <div class="btnbar">
+      <button type="button" id="genAll"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>Tạo tất cả</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>MẬT KHẨU</h2>
+    <div class="row">
+      <div class="label"><b id="pwLen">kt</b><span>kt</span></div>
+      <div class="field-stack">
+        <input id="pw" readonly placeholder="Bấm Tạo mật khẩu">
+        <div class="actions">
+          <button type="button" data-gen="pw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>Tạo</button>
+          <button type="button" class="ghost" data-copy="pw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Sao chép</button>
+        </div>
+      </div>
+      <div class="meter" id="pwMeter"><i></i><i></i><i></i></div>
+      <div class="hint">Hiển thị.</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>TÊN HOTMAIL</h2>
+    <div class="row">
+      <div class="label"><b id="emLen">kt</b><span>kt</span></div>
+      <div class="field-stack">
+        <input id="em" readonly placeholder="Bấm Tạo tên Hotmail">
+        <div class="actions">
+          <button type="button" data-gen="em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>Tạo</button>
+          <button type="button" class="ghost" data-copy="em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Sao chép</button>
+        </div>
+      </div>
+      <div class="hint">Chỉ gồm phần tên Hotmail</div>
+    </div>
+  </section>
+
+  <footer>v2</footer>
+</div>
+<div class="toast" id="toast">Đã sao chép</div>
+
+<script src="logic.js"></script>
+<script>
+const el = id => document.getElementById(id);
+
+function refreshFull(){
+  el("full").value = (el("ho").value + " " + el("ten").value).trim();
+}
+function setHo(ho){
+  el("ho").value = ho;
+  el("hoTag").textContent = ho.length + " chữ cái · họ chuẩn";
+  refreshFull();
+}
+function renderMeter(pw){
+  const hits = [/[a-z]/.test(pw), /[A-Z]/.test(pw), /[0-9]/.test(pw)];
+  document.querySelectorAll("#pwMeter i").forEach((bar, i) => bar.classList.toggle("on", !!hits[i]));
+  el("pwLen").textContent = pw.length + " ký tự";
+}
+function setEmail(em){
+  const val = em || NameGen.genEmail();
+  el("em").value = val;
+  el("emLen").textContent = val.length + " ký tự · tên + số + chữ";
+}
+function toast(msg){
+  const t = el("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 1400);
+}
+async function copyText(value){
+  if (!value){ toast("Chưa có nội dung"); return; }
+  try{
+    await navigator.clipboard.writeText(value);
+    toast("Đã sao chép"); return;
+  }catch(e){}
+  const ta = document.createElement("textarea");
+  ta.value = value; ta.setAttribute("readonly", "");
+  ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand("copy"); toast("Đã sao chép"); }
+  catch(e){ toast("Bấm giữ ô để sao chép"); }
+  ta.remove();
+}
+
+document.querySelectorAll("[data-gen]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const k = btn.getAttribute("data-gen");
+    if (k === "ho"){ setHo(NameGen.genSurname()); }
+    if (k === "ten"){ el("ten").value = NameGen.genName(el("ho").value); refreshFull(); }
+    if (k === "pw"){ const pw = NameGen.genPassword(); el("pw").value = pw; renderMeter(pw); }
+    if (k === "em"){ setEmail(); }
+  });
+});
+document.querySelectorAll("[data-copy]").forEach(btn => {
+  btn.addEventListener("click", () => copyText(el(btn.getAttribute("data-copy")).value));
+});
+el("genAll").addEventListener("click", () => {
+  const all = NameGen.generateAll();
+  setHo(all.ho);
+  el("ten").value = all.ten;
+  refreshFull();
+  el("pw").value = all.password; renderMeter(all.password);
+  setEmail(all.email);
+});
+</script>
+</body>
+</html>
